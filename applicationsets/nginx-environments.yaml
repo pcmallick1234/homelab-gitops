@@ -1,0 +1,30 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: nginx-environments
+  namespace: argocd
+spec:
+  goTemplate: true
+  goTemplateOptions:
+    - missingkey=error
+  generators:
+    - list:
+        elements:
+          - environment: dev
+          - environment: staging
+          - environment: prod
+  template:
+    metadata:
+      name: 'nginx-{{.environment}}'
+    spec:
+      project: default
+      source:
+        repoURL: https://github.com/pcmallick1234/homelab-gitops.git
+        targetRevision: main
+        path: applications/nginx
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: 'nginx-{{.environment}}'
+      syncPolicy:
+        syncOptions:
+          - CreateNamespace=true
