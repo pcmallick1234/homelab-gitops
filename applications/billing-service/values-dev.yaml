@@ -1,7 +1,7 @@
 replicaCount: 1
 image:
   repository: harbor.pcm.com:8443/platform/billing-service
-  tag: 1f5e71acaad099d8ba2853632ffc77376ab5ea13
+  tag: f5db0925d8a7575005880e448fe448e237a7bb0e
   pullPolicy: IfNotPresent
 imagePullSecrets:
 - name: harbor-registry
