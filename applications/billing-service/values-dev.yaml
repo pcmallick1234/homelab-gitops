@@ -1,13 +1,10 @@
 replicaCount: 1
-
 image:
   repository: harbor.pcm.com:8443/platform/billing-service
-  tag: "2ca3fcdf37a3062ac2250aa545ab2bb8e5612238"
+  tag: 1f5e71acaad099d8ba2853632ffc77376ab5ea13
   pullPolicy: IfNotPresent
-
 imagePullSecrets:
-  - name: harbor-registry
-
+- name: harbor-registry
 service:
   type: ClusterIP
   port: 80
