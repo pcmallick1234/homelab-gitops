@@ -1,0 +1,36 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+
+metadata:
+  name: billing-service-dev
+  namespace: argocd
+
+spec:
+  project: default
+
+  sources:
+    - repoURL: https://github.com/pcmallick1234/billing-service.git
+      targetRevision: 64ce80706a66a520e5b0822a805de2ebb53d7fe5
+      path: helm
+
+      helm:
+        releaseName: billing-service
+        valueFiles:
+          - $values/applications/billing-service/values-dev.yaml
+
+    - repoURL: https://github.com/pcmallick1234/homelab-gitops.git
+      targetRevision: main
+      ref: values
+
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: billing-service-dev
+
+  syncPolicy:
+    automated:
+      enabled: true
+      prune: true
+      selfHeal: true
+
+    syncOptions:
+      - CreateNamespace=true
