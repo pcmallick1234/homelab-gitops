@@ -1,0 +1,12 @@
+name: billing-service
+environment: dev
+
+namespace: billing-service-dev
+
+repoURL: https://github.com/pcmallick1234/billing-service.git
+
+chartRevision: 64ce80706a66a520e5b0822a805de2ebb53d7fe5
+
+chartPath: helm
+
+valuesFile: applications/billing-service/values-dev.yaml
