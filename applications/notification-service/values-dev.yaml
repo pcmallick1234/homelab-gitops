@@ -1,0 +1,10 @@
+replicaCount: 1
+image:
+  repository: harbor.pcm.com:8443/platform/notification-service
+  tag: 542a7bbebc835950c276e8bce4f7332ff1f6afdb
+  pullPolicy: IfNotPresent
+imagePullSecrets:
+- name: harbor-registry
+service:
+  type: ClusterIP
+  port: 80

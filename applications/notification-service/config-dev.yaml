@@ -1,0 +1,7 @@
+name: notification-service
+environment: dev
+namespace: notification-service-dev
+repoURL: https://github.com/pcmallick1234/notification-service.git
+chartRevision: 542a7bbebc835950c276e8bce4f7332ff1f6afdb
+chartPath: helm
+valuesFile: applications/notification-service/values-dev.yaml
